@@ -97,10 +97,27 @@ jobs:
           pip3 install --upgrade nbconvert
           export JEKYLL_ENV=production
           bundle exec jekyll build
+
+      - name: Debug generated homepage 🔍
+        run: |
+          echo "CHECKING _site DIRECTORY"
+          ls -la _site
+          echo "CHECKING HTML FILES"
+          find _site -maxdepth 3 -type f -name "*.html" | sort | head -100
+          echo "CHECKING HOMEPAGE"
+          if [ -f _site/index.html ]; then
+            echo "SUCCESS: _site/index.html EXISTS"
+          else
+            echo "ERROR: _site/index.html IS MISSING"
+          fi
+          echo "CHECKING ABOUT PAGE"
+          find _site -iname "*about*" -type f
+
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
