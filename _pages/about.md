@@ -1,34 +1,34 @@
+
 ---
 layout: about
 title: about
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
 
 profile:
   align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>555 your office number</p>
-    <p>123 your address street</p>
-    <p>Your City, State 12345</p>
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+selected_papers: false
+social: true
 
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: false
 
 latest_posts:
-  enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  enabled: false
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+# Earth Observation & Data Science
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
+I am a multidisciplinary researcher with a background in bioengineering, biotechnology, and scientific data analysis, currently specialising in **Earth Observation and geospatial data science** through the Copernicus Master in Digital Earth at the University of Salzburg, Austria.
 
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+My academic and research experience has involved developing analytical methods to process and interpret complex scientific data, including temporal signals and multivariate datasets. Across different research fields, I have developed a strong interest in extracting meaningful information from data, understanding complex systems, and applying computational approaches to real-world challenges.
+
+I am particularly interested in the application of Earth Observation to **environmental monitoring, climate-related processes, and the cryosphere**, including the use of satellite data to study changes in remote and extreme environments.
+
+Beyond academic research, I have participated in fieldwork and environmental projects in **Zambia, the Brazilian Amazon, and the Galápagos Islands**. These experiences have strengthened my interest in connecting scientific research, geospatial technologies, and environmental conservation.
+
+I enjoy exploring new datasets, developing analytical workflows, and combining different sources of information to extract meaningful insights about our changing planet.
+
+---
+
+**Areas of interest:** Earth Observation · Remote Sensing · Geospatial Data Science · Environmental Monitoring · Cryosphere · Climate Change
