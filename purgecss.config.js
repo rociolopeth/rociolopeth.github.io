@@ -23,5 +23,9 @@ module.exports = {
     // and page chrome (scroll-progress bar, ToC) bleeds through a zoomed image.
     "medium-zoom-overlay",
     "medium-zoom-image--opened",
+    // Portfolio globe / site view: classes added from JavaScript at runtime.
+    /^globe-/,
+    /^site-view/,
+    /^is-/,
   ],
 };

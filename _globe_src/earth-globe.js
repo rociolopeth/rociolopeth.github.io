@@ -89,7 +89,11 @@ function createGlobe(container) {
     const g = el(
       "g",
       {
-        class: `globe-marker globe-marker-${kind}`,
+        class: {
+          fieldwork: "globe-marker globe-marker-fieldwork",
+          site: "globe-marker globe-marker-site",
+          conference: "globe-marker globe-marker-conference",
+        }[kind],
         tabindex: "0",
         role: kind === "conference" ? "button" : "link",
         "aria-label": labels[kind],
@@ -395,7 +399,8 @@ function createGlobe(container) {
       const [x, y] = mercator(site.lat, site.lon, v.zoom);
       const m = document.createElement("div");
       m.className = "site-view-marker";
-      if (site.place) m.classList.add(`is-${site.place}`);
+      const placeClass = { top: "is-top", bottom: "is-bottom", left: "is-left", right: "is-right" }[site.place];
+      if (placeClass) m.classList.add(placeClass);
       else if (x - left > W * 0.62) m.classList.add("is-left");
       m.style.left = `${x - left}px`;
       m.style.top = `${y - top}px`;
