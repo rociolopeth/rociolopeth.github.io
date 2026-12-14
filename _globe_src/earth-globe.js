@@ -242,10 +242,27 @@ function createGlobe(container) {
     return { px: m / mpp, label: m >= 1000 ? `${m / 1000} km` : `${m} m` };
   }
 
+  // Lower the zoom (max 3 levels) until every site sits comfortably inside the frame.
+  function fittedView(loc, W, H) {
+    const base = loc.view;
+    const sites = loc.sites || [];
+    for (let z = base.zoom; z >= base.zoom - 3; z--) {
+      const [cx, cy] = mercator(base.lat, base.lon, z);
+      const fits = sites.every((site) => {
+        const [x, y] = mercator(site.lat, site.lon, z);
+        const px = x - cx + W / 2;
+        const py = y - cy + H / 2;
+        return px > W * 0.1 && px < W * 0.9 && py > H * 0.2 && py < H * 0.72;
+      });
+      if (fits) return { lat: base.lat, lon: base.lon, zoom: z };
+    }
+    return { lat: base.lat, lon: base.lon, zoom: base.zoom - 3 };
+  }
+
   function buildSiteView(loc) {
-    const v = loc.view;
     const W = container.clientWidth;
     const H = container.clientHeight;
+    const v = fittedView(loc, W, H);
     const wrap = document.createElement("div");
     wrap.className = "site-view";
     const layer = document.createElement("div");
