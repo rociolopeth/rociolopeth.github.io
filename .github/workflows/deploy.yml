@@ -119,13 +119,13 @@ jobs:
           npm install -g purgecss
           purgecss -c purgecss.config.js
 
-      - name: Upload preview build 👀
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+      - name: Push preview build 👀
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          name: site-preview
-          path: _site
-          retention-days: 7
+          folder: _site
+          branch: preview-site
+          single-commit: true
 
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
