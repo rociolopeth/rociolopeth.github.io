@@ -4,28 +4,31 @@ layout: default
 <div class="portfolio-home">
   <section class="portfolio-hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="hero-kicker">Earth Observation · Remote Sensing · Data Science</p>
+      <p class="hero-kicker">Bioengineering · Data Science · Earth Observation</p>
       <h1 class="hero-title" id="hero-title">Rocío López Peco</h1>
-      <p class="hero-role">Earth Observation &amp; Data Science</p>
-      <p class="hero-intro">Exploring our planet through Earth Observation, remote sensing and data science.</p>
+      <p class="hero-role">Bioengineer &amp; Data Scientist</p>
+      <p class="hero-intro">
+        A research background in signal analysis and scientific data, now specialising in Earth Observation and geospatial data science.
+      </p>
       <div class="hero-actions">
-        <a class="hero-button hero-button-primary" href="{{ '/projects/' | relative_url }}">Explore projects</a>
-        <a class="hero-button hero-button-secondary" href="#about">About me</a>
+        <a class="hero-button hero-button-primary" href="{{ '/projects/' | relative_url }}">View projects</a>
+        <a class="hero-button hero-button-secondary" href="{{ '/fieldwork/' | relative_url }}">Explore fieldwork</a>
       </div>
     </div>
 
-    <!-- Replace this illustration with an Earth-from-space image at assets/img/earth-from-space.jpg when available. -->
-    <div
-      class="hero-image-placeholder"
-      role="img"
-      aria-label="Illustrated Earth-from-space placeholder; add the final image at assets/img/earth-from-space.jpg"
-    >
-      <p class="hero-image-label">Earth from space · image placeholder</p>
-      <p class="hero-image-path">Add the final image at assets/img/earth-from-space.jpg</p>
-    </div>
+    <figure class="hero-globe">
+      <div
+        class="earth-globe"
+        data-earth-globe
+        data-globe-mode="hero"
+        data-land-url="{{ '/assets/json/land-110m.json' | relative_url }}"
+        data-link-base="{{ '/fieldwork/' | relative_url }}"
+        data-locations="{{ site.data.fieldwork | jsonify | escape }}"
+      ></div>
+      <figcaption class="hero-globe-caption"><span>Fieldwork locations</span><span>Drag to rotate · select a marker</span></figcaption>
+    </figure>
   </section>
 
-  <section class="portfolio-about" id="about" aria-label="About Rocío">
-    <div class="clearfix">{{ content }}</div>
-  </section>
+  {{ content }}
 </div>
+<script src="{{ '/assets/js/earth-globe.js' | relative_url | bust_file_cache }}" defer></script>

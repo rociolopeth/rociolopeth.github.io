@@ -19,31 +19,20 @@
 
       <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
         <ul class="navbar-nav navbar-menu-list">
-          <li class="nav-item {% if page.permalink == '/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/' | relative_url }}" {% if page.permalink == '/' %}aria-current="page"{% endif %}>Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{{ '/' | relative_url }}#about">About</a>
-          </li>
-          <li class="nav-item {% if page.url contains '/projects/' %}active{% endif %}">
-            <a class="nav-link" href="{{ '/projects/' | relative_url }}" {% if page.url contains '/projects/' %}aria-current="page"{% endif %}>Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{{ '/' | relative_url }}#experience">Experience</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{{ '/' | relative_url }}#skills">Skills</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="{{ '/' | relative_url }}#contact">Contact</a>
-          </li>
-          {% if site.search_enabled %}
-            <li class="nav-item">
-              <button id="search-toggle" type="button" title="Search" aria-label="Open search">
-                <span class="nav-link">Search <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span>
-              </button>
+          {% assign nav_items = "About|/,Projects|/projects/,Fieldwork|/fieldwork/,Contact|/contact/" | split: "," %}
+          {% for item in nav_items %}
+            {% assign parts = item | split: "|" %}
+            {% assign label = parts[0] %}
+            {% assign href = parts[1] %}
+            {% if href == "/" %}
+              {% if page.url == "/" or page.url == "/index.html" %}{% assign is_active = true %}{% else %}{% assign is_active = false %}{% endif %}
+            {% else %}
+              {% if page.url contains href %}{% assign is_active = true %}{% else %}{% assign is_active = false %}{% endif %}
+            {% endif %}
+            <li class="nav-item {% if is_active %}active{% endif %}">
+              <a class="nav-link" href="{{ href | relative_url }}" {% if is_active %}aria-current="page"{% endif %}>{{ label }}</a>
             </li>
-          {% endif %}
+          {% endfor %}
         </ul>
       </div>
     </div>

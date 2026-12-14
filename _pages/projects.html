@@ -1,0 +1,45 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+description: Earth Observation and geospatial data science case studies.
+---
+
+<div class="pf-page">
+  <header class="pf-page-header">
+    <p class="pf-label">Projects</p>
+    <h1 class="pf-page-title">Earth Observation case studies</h1>
+    <p class="pf-page-intro">
+      Academic projects from my Copernicus Master in Digital Earth, each presented with its scientific question, data, methodology and tools.
+      New case studies will be added as they are completed.
+    </p>
+  </header>
+
+  {% assign sorted_projects = site.projects | sort: "importance" %}
+  <div class="pf-project-grid">
+    {% for project in sorted_projects %}
+      <a class="pf-project-card" href="{{ project.url | relative_url }}">
+        <div class="pf-project-visual{% unless project.img %} is-generated{% endunless %}" aria-hidden="true">
+          {% if project.img %}
+            <img src="{{ project.img | relative_url }}" alt="" loading="lazy">
+          {% else %}
+            <span class="pf-project-visual-tag">{{ project.sensor }}</span>
+          {% endif %}
+        </div>
+        <div class="pf-project-body">
+          <p class="pf-project-meta">{{ project.location }}{% if project.status %} · {{ project.status }}{% endif %}</p>
+          <h2 class="pf-project-title">{{ project.title }}</h2>
+          <p class="pf-project-desc">{{ project.description }}</p>
+          {% if project.tools %}
+            <ul class="pf-chips pf-chips-small">
+              {% for tool in project.tools limit: 5 %}
+                <li>{{ tool }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          <span class="pf-project-more">Read case study →</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</div>

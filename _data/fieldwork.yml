@@ -1,0 +1,64 @@
+# Fieldwork locations shown on the interactive globe (home hero + /fieldwork/).
+# lat/lon are approximate and only used to place the marker on the globe.
+# photos: add files under assets/img/fieldwork/ and list them as
+#   - src: assets/img/fieldwork/galapagos-1.jpg
+#     alt: Short description of the photo
+# links: external articles or project pages, e.g.
+#   - label: News article about my visit to Española
+#     url: https://...
+
+- id: galapagos
+  name: Galápagos Islands
+  short: Galápagos
+  country: Ecuador
+  lat: -0.75
+  lon: -90.35
+  organisation: Galápagos Verde 2050 — Charles Darwin Foundation
+  dates: April – July 2026
+  summary: >-
+    Environmental monitoring and conservation within Galápagos Verde 2050, an ecological restoration
+    initiative of the Charles Darwin Foundation.
+  description:
+    - >-
+      I contributed to vegetation monitoring using Earth Observation and geospatial approaches: PlanetScope
+      satellite imagery, Google Earth Engine and QGIS, NDVI and NDMI vegetation indices, land-cover analysis
+      and Random Forest classification.
+    - >-
+      I also took part in field activities, including work related to the island of Española.
+  tags: [PlanetScope, Google Earth Engine, QGIS, NDVI / NDMI, Random Forest]
+  photos: []
+  links: []
+
+- id: zambia
+  name: Zambia
+  short: Zambia
+  country: Zambia
+  lat: -13.5
+  lon: 27.8
+  organisation: NJOVU
+  dates: 2024
+  summary: >-
+    Volunteering experience with NJOVU in Zambia.
+  description:
+    - >-
+      Part of my hands-on experience with conservation and environmental projects in the field.
+  tags: [Fieldwork, Conservation]
+  photos: []
+  links: []
+
+- id: tapajos
+  name: Tapajós, Brazilian Amazon
+  short: Tapajós
+  country: Brazil
+  lat: -2.6
+  lon: -55.0
+  organisation: IPBio
+  dates: 2025
+  summary: >-
+    Volunteering experience with IPBio in the Tapajós region of the Brazilian Amazon.
+  description:
+    - >-
+      An opportunity to experience tropical ecosystems, biodiversity and environmental conservation first-hand.
+  tags: [Fieldwork, Tropical ecosystems, Biodiversity]
+  photos: []
+  links: []

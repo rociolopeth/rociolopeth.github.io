@@ -1,0 +1,117 @@
+---
+layout: default
+title: Fieldwork
+permalink: /fieldwork/
+description: Fieldwork and conservation experiences in the Galápagos Islands, Zambia and the Brazilian Amazon.
+---
+
+<div class="pf-page pf-fieldwork" data-fieldwork>
+  <header class="pf-page-header">
+    <p class="pf-label">Fieldwork</p>
+    <h1 class="pf-page-title">Experiences on the ground</h1>
+    <p class="pf-page-intro">
+      Satellite data tells only part of the story. These experiences let me work in different ecosystems and conservation contexts, from
+      restoration in the Galápagos to the forests of the Amazon. Select a location on the globe to explore it.
+    </p>
+  </header>
+
+  <div class="pf-fieldwork-layout">
+    <div class="pf-fieldwork-globe">
+      <div
+        class="earth-globe"
+        data-earth-globe
+        data-globe-mode="fieldwork"
+        data-land-url="{{ '/assets/json/land-110m.json' | relative_url }}"
+        data-locations="{{ site.data.fieldwork | jsonify | escape }}"
+      ></div>
+      <p class="pf-globe-hint">Drag to rotate · select a marker</p>
+    </div>
+
+    <div class="pf-fieldwork-info">
+      <div class="pf-location-tabs" role="tablist" aria-label="Fieldwork locations">
+        {% for loc in site.data.fieldwork %}
+          <button
+            type="button"
+            class="pf-location-tab{% if forloop.first %} is-active{% endif %}"
+            role="tab"
+            id="tab-{{ loc.id }}"
+            aria-controls="panel-{{ loc.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-location-tab="{{ loc.id }}"
+          >
+            <span class="pf-location-tab-name">{{ loc.short }}</span>
+            <span class="pf-location-tab-date">{{ loc.dates }}</span>
+          </button>
+        {% endfor %}
+      </div>
+
+      {% for loc in site.data.fieldwork %}
+        <article
+          class="pf-location-panel"
+          id="panel-{{ loc.id }}"
+          role="tabpanel"
+          aria-labelledby="tab-{{ loc.id }}"
+          data-location-panel="{{ loc.id }}"
+          {% unless forloop.first %}
+            hidden
+          {% endunless %}
+        >
+          <p class="pf-location-coords">
+            {{ loc.lat | abs }}°{% if loc.lat < 0 %}S{% else %}N{% endif %} · {{ loc.lon | abs }}°{% if loc.lon < 0 %}W{% else %}E{% endif %}
+          </p>
+          <h2 class="pf-location-name">{{ loc.name }}</h2>
+          <dl class="pf-location-meta">
+            <div>
+              <dt>Organisation</dt>
+              <dd>{{ loc.organisation }}</dd>
+            </div>
+            <div>
+              <dt>Dates</dt>
+              <dd>{{ loc.dates }}</dd>
+            </div>
+            <div>
+              <dt>Country</dt>
+              <dd>{{ loc.country }}</dd>
+            </div>
+          </dl>
+          <p class="pf-location-summary">{{ loc.summary }}</p>
+          {% for paragraph in loc.description %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+
+          {% if loc.tags %}
+            <ul class="pf-chips pf-chips-small">
+              {% for tag in loc.tags %}
+                <li>{{ tag }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% if loc.photos and loc.photos.size > 0 %}
+            <div class="pf-photo-grid">
+              {% for photo in loc.photos %}
+                <figure>
+                  <img src="{{ photo.src | relative_url }}" alt="{{ photo.alt }}" loading="lazy" data-zoomable>
+                  {% if photo.alt %}<figcaption>{{ photo.alt }}</figcaption>{% endif %}
+                </figure>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="pf-photo-placeholder">Photos coming soon</p>
+          {% endif %}
+
+          {% if loc.links and loc.links.size > 0 %}
+            <ul class="pf-location-links">
+              {% for link in loc.links %}
+                <li>
+                  <a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }} ↗</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<script src="{{ '/assets/js/earth-globe.js' | relative_url | bust_file_cache }}" defer></script>

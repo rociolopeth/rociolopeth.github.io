@@ -1,0 +1,62 @@
+---
+layout: default
+---
+<article class="pf-page pf-project-page">
+  <header class="pf-page-header">
+    <p class="pf-label"><a href="{{ '/projects/' | relative_url }}">← Projects</a></p>
+    <h1 class="pf-page-title">{{ page.title }}</h1>
+    <p class="pf-page-intro">{{ page.description }}</p>
+
+    <dl class="pf-facts">
+      {% if page.location %}
+        <div>
+          <dt>Study area</dt>
+          <dd>{{ page.location }}</dd>
+        </div>
+      {% endif %}
+      {% if page.data_sources %}
+        <div>
+          <dt>Data</dt>
+          <dd>{{ page.data_sources }}</dd>
+        </div>
+      {% endif %}
+      {% if page.context %}
+        <div>
+          <dt>Context</dt>
+          <dd>{{ page.context }}</dd>
+        </div>
+      {% endif %}
+      {% if page.status %}
+        <div>
+          <dt>Status</dt>
+          <dd>{{ page.status }}</dd>
+        </div>
+      {% endif %}
+    </dl>
+
+    <div class="pf-project-links">
+      {% if page.github %}
+        <a class="hero-button hero-button-primary" href="{{ page.github }}" target="_blank" rel="noopener"
+          ><i class="fa-brands fa-github" aria-hidden="true"></i>&nbsp; View on GitHub</a
+        >
+      {% else %}
+        <span class="pf-pill-muted"><i class="fa-brands fa-github" aria-hidden="true"></i>&nbsp; GitHub repository coming soon</span>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="pf-project-content">
+    {{ content }}
+  </div>
+
+  {% if page.tools %}
+    <section class="pf-project-tools">
+      <h2>Tools</h2>
+      <ul class="pf-chips">
+        {% for tool in page.tools %}
+          <li>{{ tool }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</article>
