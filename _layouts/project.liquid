@@ -35,9 +35,16 @@ layout: default
     </dl>
 
     <div class="pf-project-links">
+      {% if page.storymap %}
+        <a class="hero-button hero-button-primary" href="{{ page.storymap }}" target="_blank" rel="noopener">View the story map ↗</a>
+      {% endif %}
       {% if page.github %}
-        <a class="hero-button hero-button-primary" href="{{ page.github }}" target="_blank" rel="noopener"
-          ><i class="fa-brands fa-github" aria-hidden="true"></i>&nbsp; View on GitHub</a
+        <a
+          class="hero-button {% if page.storymap %}hero-button-secondary{% else %}hero-button-primary{% endif %}"
+          href="{{ page.github }}"
+          target="_blank"
+          rel="noopener"
+          ><i class="fa-brands fa-github" aria-hidden="true"></i>&nbsp; {{ page.github_label | default: "View on GitHub" }}</a
         >
       {% else %}
         <span class="pf-pill-muted"><i class="fa-brands fa-github" aria-hidden="true"></i>&nbsp; GitHub repository coming soon</span>
