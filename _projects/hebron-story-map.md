@@ -41,17 +41,28 @@ I was part of the **optical Earth Observation team**, where I developed two anal
   </li>
 </ul>
 
-<div class="pf-figure-grid pf-figure-grid-3">
+<div class="pf-figure-grid">
   <figure class="pf-figure pf-figure-dark">
-    <img src="{{ '/assets/img/projects/hebron/crops-2020.jpg' | relative_url }}" alt="Olive groves and vineyards mapped in 2020" loading="lazy">
-    <figcaption>Olive groves and vineyards, 2020.</figcaption>
+    <img src="{{ '/assets/img/projects/hebron/msavi2-classification.png' | relative_url }}" alt="MSAVI2 vegetation change classification for the Hebron study area" loading="lazy">
+    <figcaption>
+      Vegetation change classification (MSAVI2, 2020–2022 vs 2025–2026):
+      <span class="pf-legend"><i style="background:#e75151"></i>Significant loss</span>
+      <span class="pf-legend"><i style="background:#f1b544"></i>Moderate loss</span>
+      <span class="pf-legend"><i style="background:#48b3c3"></i>Slight increase</span>
+      <span class="pf-legend"><i style="background:#98d350"></i>Significant increase</span>
+    </figcaption>
   </figure>
   <figure class="pf-figure pf-figure-dark">
-    <img src="{{ '/assets/img/projects/hebron/crops-2026.jpg' | relative_url }}" alt="Olive groves and vineyards mapped in 2026" loading="lazy">
-    <figcaption>Olive groves and vineyards, 2026.</figcaption>
-  </figure>
-  <figure class="pf-figure pf-figure-dark">
-    <img src="{{ '/assets/img/projects/hebron/crops-change.jpg' | relative_url }}" alt="Mapped change in olive groves and vineyards between 2020 and 2026" loading="lazy">
-    <figcaption>Mapped change, 2020–2026.</figcaption>
+    <img src="{{ '/assets/img/projects/hebron/crops-2020.jpg' | relative_url }}" alt="Olive groves and vineyards mapped in the Hebron study area" loading="lazy">
+    <figcaption>
+      Olive groves and vineyards mapped from multi-seasonal Sentinel-2 imagery:
+      <span class="pf-legend"><i style="background:#31834a"></i>Olives</span>
+      <span class="pf-legend"><i style="background:#b354a5"></i>Vineyards</span>
+    </figcaption>
   </figure>
 </div>
+
+<figure class="pf-figure pf-figure-wide">
+  <img src="{{ '/assets/img/projects/hebron/olives-vineyards-change-plot.jpg' | relative_url }}" alt="Bar charts of cultivated area and relative change of olive groves and vineyards in Hebron between 2020 and 2026" loading="lazy">
+  <figcaption>Change in the mapped area of olive groves and vineyards between 2020 and 2026.</figcaption>
+</figure>

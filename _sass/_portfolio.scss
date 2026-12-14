@@ -1676,3 +1676,18 @@ footer.fixed-bottom {
     grid-template-columns: 1fr;
   }
 }
+
+.pf-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: 0.75rem;
+  white-space: nowrap;
+}
+
+.pf-legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+}
