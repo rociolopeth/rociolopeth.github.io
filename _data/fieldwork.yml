@@ -25,11 +25,11 @@
     - >-
       In June 2026 I joined the field expedition to Punta Manzanillo, on the island of Española, to follow up
       the reintroduction of the endemic plant Lecocarpus lecocarpoides. The team found seedlings growing
-      naturally in the restoration area — a story told by the Charles Darwin Foundation with my photographs.
+      naturally in the restoration area, a story told by the Charles Darwin Foundation.
   tags: [PlanetScope, Google Earth Engine, QGIS, NDVI / NDMI, Random Forest]
   photos: []
   links:
-    - label: "“The Unexpected Return of Lecocarpus lecocarpoides in Galápagos” — Charles Darwin Foundation (photos: Rocío López)"
+    - label: "“The Unexpected Return of Lecocarpus lecocarpoides in Galápagos” — Charles Darwin Foundation"
       url: https://www.darwinfoundation.org/en/news/all-news-stories/the-unexpected-return/
 
 - id: zambezi
