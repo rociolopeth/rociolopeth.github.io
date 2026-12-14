@@ -336,7 +336,7 @@ function createGlobe(container) {
     }
     siteView = null;
     siteLoc = null;
-    container.classList.remove("is-site");
+    container.classList.remove("is-site", "is-zooming");
     projection.scale(radius);
     render();
   }
@@ -348,6 +348,7 @@ function createGlobe(container) {
     siteView = buildSiteView(loc);
     siteLoc = loc;
     container.appendChild(siteView);
+    container.classList.add("is-zooming");
     const reveal = () => {
       if (siteToken !== token) return;
       siteView.classList.add("is-visible");

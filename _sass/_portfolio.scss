@@ -1208,8 +1208,18 @@ footer.fixed-bottom {
   transition: opacity 500ms ease;
 }
 
+.earth-globe.is-zooming .globe-svg,
 .earth-globe.is-site .globe-svg {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.earth-globe.is-site .globe-svg {
+  visibility: hidden;
   opacity: 0;
+  transition:
+    opacity 500ms ease,
+    visibility 0s linear 500ms;
 }
 
 .earth-globe.is-site {
