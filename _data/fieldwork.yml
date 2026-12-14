@@ -28,14 +28,14 @@
       naturally in the restoration area, a story told by the Charles Darwin Foundation.
   tags: [PlanetScope, Google Earth Engine, QGIS, NDVI / NDMI, Random Forest]
   photos:
-    - src: assets/img/fieldwork/galapagos-fieldteam-espanola.jpg
-      alt: Fieldwork on Española with the field team, June 2026
-    - src: assets/img/fieldwork/galapagos-boat-espanola.jpg
-      alt: On board, with Española in the background
+    - src: assets/img/fieldwork/galapagos-opuntia-restoration.jpg
+      alt: Opuntia restoration work with Galápagos National Park rangers
+    - src: assets/img/fieldwork/galapagos-field-team.jpg
+      alt: With the field team on Española, June 2026
+    - src: assets/img/fieldwork/galapagos-espanola-coast.jpg
+      alt: The coast of Española
     - src: assets/img/fieldwork/galapagos-sea-lion.jpg
       alt: Galápagos sea lion
-    - src: assets/img/fieldwork/galapagos-sea-lions-beach.jpg
-      alt: Galápagos sea lions on the beach
   links:
     - label: "“The Unexpected Return of Lecocarpus lecocarpoides in Galápagos” — Charles Darwin Foundation"
       url: https://www.darwinfoundation.org/en/news/all-news-stories/the-unexpected-return/
