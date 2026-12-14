@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<div class="portfolio-home">
+  <section class="portfolio-hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hero-kicker">Earth Observation · Remote Sensing · Data Science</p>
+      <h1 class="hero-title" id="hero-title">Rocío López Peco</h1>
+      <p class="hero-role">Earth Observation &amp; Data Science</p>
+      <p class="hero-intro">Exploring our planet through Earth Observation, remote sensing and data science.</p>
+      <div class="hero-actions">
+        <a class="hero-button hero-button-primary" href="{{ '/projects/' | relative_url }}">Explore projects</a>
+        <a class="hero-button hero-button-secondary" href="#about">About me</a>
+      </div>
+    </div>
+
+    <!-- Replace this illustration with an Earth-from-space image at assets/img/earth-from-space.jpg when available. -->
+    <div
+      class="hero-image-placeholder"
+      role="img"
+      aria-label="Illustrated Earth-from-space placeholder; add the final image at assets/img/earth-from-space.jpg"
+    >
+      <p class="hero-image-label">Earth from space · image placeholder</p>
+      <p class="hero-image-path">Add the final image at assets/img/earth-from-space.jpg</p>
+    </div>
+  </section>
+
+  <section class="portfolio-about" id="about" aria-label="About Rocío">
+    <div class="clearfix">{{ content }}</div>
+  </section>
+</div>

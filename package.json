@@ -2,6 +2,7 @@
   "scripts": {
     "lint:prettier": "prettier . --check",
     "lint:style-contract": "node test/style_contract.js",
+    "test:portfolio-nav": "node --test test/portfolio_nav.test.js",
     "test:visual": "playwright test --config test/visual/playwright.config.js",
     "test:visual:update": "playwright test --config test/visual/playwright.config.js --update-snapshots"
   },
