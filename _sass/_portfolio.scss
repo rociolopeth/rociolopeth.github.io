@@ -1079,6 +1079,18 @@ footer.fixed-bottom {
   .pf-project-grid {
     grid-template-columns: 1fr;
   }
+
+  .hero-globe-caption {
+    justify-content: center;
+  }
+
+  .hero-globe-caption span:first-child {
+    display: none;
+  }
+
+  .globe-marker-label {
+    font-size: 24px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
