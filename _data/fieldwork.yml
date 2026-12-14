@@ -56,13 +56,24 @@
   country: Brazil
   lat: -2.6
   lon: -55.0
-  organisation: IPBio
+  organisation: IPBio — Instituto de Pesquisas da Biodiversidade
   dates: August – September 2025
   summary: >-
-    Volunteering experience with IPBio in the Tapajós region of the Brazilian Amazon.
+    Volunteering with IPBio in the Tapajós region of the Brazilian Amazon, between biodiversity fieldwork
+    and environmental photography.
   description:
     - >-
-      An opportunity to experience tropical ecosystems, biodiversity and environmental conservation first-hand.
-  tags: [Fieldwork, Tropical ecosystems, Biodiversity]
+      I assisted with a wildlife inventory along the Tapajós River and documented IPBio's reforestation work
+      near Alter do Chão, an experience of tropical ecosystems, biodiversity and conservation first-hand.
+    - >-
+      Alongside the fieldwork I developed two photography projects: Reforestation in Amazon, which follows the
+      restoration work, the growth of new plants and the small victories in recovering degraded areas; and
+      Voices of Baixo Tapajós, which portrays children from local schools leading street demonstrations for
+      health, education and a future for their communities.
+  tags: [Wildlife inventory, Reforestation, Biodiversity, Photography]
   photos: []
-  links: []
+  links:
+    - label: Reforestation in Amazon — photography project
+      url: https://yrociro.wixsite.com/frontierslenscapture/single-project-3
+    - label: Voices of Baixo Tapajós — photography project
+      url: https://yrociro.wixsite.com/frontierslenscapture/single-project-1
