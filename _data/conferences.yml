@@ -1,0 +1,64 @@
+# Conferences, schools and seminars shown as ✦ markers on the home globe.
+# lat/lon place the marker; online events are placed at the organiser's location and flagged online: true.
+# role: what I did there (Attendance, Talk, Poster…).
+
+- id: falcon-2025
+  name: FALCON 2025 — Frontiers in Astrobiology and Origins of Life
+  short: FALCON 2025
+  place: Reykjavík, Iceland
+  lat: 64.15
+  lon: -21.94
+  dates: 26–29 June 2025
+  role: Attendance
+  topic: Astrobiology
+  summary: Early-career international conference on astrobiology and the origins of life, with scientific sessions and workshops.
+  url: https://abgrade.eu/falcon2025/
+
+- id: ice-summer-school-2023
+  name: 6th Institute of Space Sciences Summer School
+  short: ICE Summer School
+  place: Barcelona, Spain
+  lat: 41.39
+  lon: 2.17
+  dates: 3–13 July 2023
+  role: Participant
+  topic: Space sciences
+  summary: Intensive summer school for Master's and PhD students on current topics in space sciences (theme — Life Cycle of Dust).
+  url: https://www.ice.csic.es/education/summer-school?view=article&id=266&catid=2
+
+- id: las-2023
+  name: Life and Space Conference 2023
+  short: Life and Space 2023
+  place: Online · Polish Astrobiology Society
+  online: true
+  lat: 52.23
+  lon: 21.01
+  dates: 1–3 December 2023
+  role: Attendance
+  topic: Astrobiology
+  summary: Virtual international astrobiology conference on planetary science, extremophiles, the origin of life and space exploration.
+  url: https://astrobio.pl/las2023/
+
+- id: iwinac-2024
+  name: IWINAC 2024 — 10th International Work-Conference on the Interplay between Natural and Artificial Computation
+  short: IWINAC 2024
+  place: Olhão, Portugal
+  lat: 37.03
+  lon: -7.84
+  dates: 4–7 June 2024
+  role: Research talk
+  topic: Computation & machine learning
+  summary: Interdisciplinary conference on natural and artificial computation, machine learning and computational systems.
+  url: http://www.icinac.org/iwinac.org/iwinac2024/index.html
+
+- id: iwinac-2022
+  name: IWINAC 2022 — 9th International Work-Conference on the Interplay between Natural and Artificial Computation
+  short: IWINAC 2022
+  place: Tenerife, Spain
+  lat: 28.47
+  lon: -16.25
+  dates: 31 May – 3 June 2022
+  role: Poster
+  topic: Computation & machine learning
+  summary: Interdisciplinary conference on natural and artificial computation, artificial intelligence and computational systems.
+  url: http://www.icinac.org/iwinac.org/iwinac2022/index.html

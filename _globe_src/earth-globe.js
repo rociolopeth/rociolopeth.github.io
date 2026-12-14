@@ -29,6 +29,7 @@ function createGlobe(container) {
   const landUrl = container.dataset.landUrl;
   const locations = JSON.parse(container.dataset.locations || "[]").map((l) => ({ ...l, kind: "fieldwork" }));
   const sites = JSON.parse(container.dataset.sites || "[]").map((l) => ({ ...l, kind: "site" }));
+  const conferences = JSON.parse(container.dataset.conferences || "[]").map((l) => ({ ...l, kind: "conference" }));
   const linkBase = container.dataset.linkBase || "";
   const uid = Math.random().toString(36).slice(2, 8);
 
@@ -77,22 +78,37 @@ function createGlobe(container) {
   let landData = null;
   let selectedId = null;
 
-  const markers = locations.concat(sites).map((loc) => {
-    const isSite = loc.kind === "site";
+  const STAR = "M0,-11 L2.6,-2.6 L11,0 L2.6,2.6 L0,11 L-2.6,2.6 L-11,0 L-2.6,-2.6Z";
+  const markers = locations.concat(sites, conferences).map((loc) => {
+    const kind = loc.kind;
+    const labels = {
+      fieldwork: `Fieldwork: ${loc.name}, ${loc.country}`,
+      site: `Study site: ${loc.name}`,
+      conference: `Conference: ${loc.name}, ${loc.place}`,
+    };
     const g = el(
       "g",
       {
-        class: isSite ? "globe-marker globe-marker-site" : "globe-marker",
+        class: `globe-marker globe-marker-${kind}`,
         tabindex: "0",
-        role: "link",
-        "aria-label": isSite ? `Study site: ${loc.name}` : `Fieldwork: ${loc.name}, ${loc.country}`,
+        role: kind === "conference" ? "button" : "link",
+        "aria-label": labels[kind],
       },
       markerLayer
     );
-    if (isSite) {
-      const diamond = el("g", { transform: "rotate(45)" }, g);
-      el("rect", { x: -11, y: -11, width: 22, height: 22, class: "globe-marker-pulse" }, diamond);
-      el("rect", { x: -6, y: -6, width: 12, height: 12, class: "globe-marker-dot" }, diamond);
+    if (kind === "site") {
+      el("circle", { r: 16, class: "globe-marker-pulse" }, g);
+      el("circle", { r: 8, class: "globe-marker-ring" }, g);
+      [
+        [0, -13, 0, -5],
+        [0, 5, 0, 13],
+        [-13, 0, -5, 0],
+        [5, 0, 13, 0],
+      ].forEach(([x1, y1, x2, y2]) => el("line", { x1, y1, x2, y2, class: "globe-marker-tick" }, g));
+      el("circle", { r: 2.6, class: "globe-marker-dot" }, g);
+    } else if (kind === "conference") {
+      el("circle", { r: 14, class: "globe-marker-hit" }, g);
+      el("path", { d: STAR, class: "globe-marker-star" }, g);
     } else {
       el("circle", { r: 15, class: "globe-marker-pulse" }, g);
       el("circle", { r: 6.5, class: "globe-marker-dot" }, g);
@@ -100,7 +116,9 @@ function createGlobe(container) {
     const label = el("text", { class: "globe-marker-label", x: 12, y: -10 }, g);
     label.textContent = loc.short || loc.name;
     const activate = () => {
-      if (isSite) {
+      if (kind === "conference") {
+        openPopover(loc);
+      } else if (kind === "site") {
         window.location.href = loc.url;
       } else if (mode === "hero") {
         window.location.href = `${linkBase}#${loc.id}`;
@@ -121,6 +139,85 @@ function createGlobe(container) {
     return { loc, g };
   });
 
+  // --- Conference popover ----------------------------------------------------
+  let popover = null;
+  let popoverLoc = null;
+  const host = container.parentElement;
+
+  function closePopover() {
+    if (popover) popover.remove();
+    popover = null;
+    popoverLoc = null;
+    render();
+  }
+
+  function positionPopover() {
+    if (!popover || !popoverLoc) return;
+    const k = container.clientWidth / size;
+    const [x, y] = projection([popoverLoc.lon, popoverLoc.lat]);
+    const cx = container.offsetLeft + x * k;
+    const cy = container.offsetTop + y * k;
+    const w = popover.offsetWidth;
+    const h = popover.offsetHeight;
+    const hostW = host.clientWidth;
+    let left = cx + 18;
+    if (left + w > hostW) left = cx - 18 - w;
+    left = Math.max(0, Math.min(hostW - w, left));
+    const top = Math.max(0, Math.min(container.offsetTop + container.clientHeight - h, cy - h / 2));
+    popover.style.left = `${left}px`;
+    popover.style.top = `${top}px`;
+  }
+
+  function openPopover(loc) {
+    closePopover();
+    autoRotate = false;
+    popoverLoc = loc;
+    popover = document.createElement("div");
+    popover.className = "globe-popover";
+    popover.setAttribute("role", "dialog");
+    popover.setAttribute("aria-label", loc.name);
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "globe-popover-close";
+    close.setAttribute("aria-label", "Close");
+    close.textContent = "×";
+    close.addEventListener("click", closePopover);
+    const kicker = document.createElement("p");
+    kicker.className = "globe-popover-kicker";
+    kicker.textContent = `✦ ${loc.topic || "Conference"}`;
+    const title = document.createElement("h3");
+    title.textContent = loc.name;
+    const meta = document.createElement("p");
+    meta.className = "globe-popover-meta";
+    meta.textContent = `${loc.place} · ${loc.dates}`;
+    const role = document.createElement("p");
+    role.className = "globe-popover-role";
+    role.textContent = loc.role + (loc.online ? " · online" : "");
+    const summary = document.createElement("p");
+    summary.className = "globe-popover-summary";
+    summary.textContent = loc.summary || "";
+    popover.append(close, kicker, title, meta, role, summary);
+    if (loc.url) {
+      const a = document.createElement("a");
+      a.href = loc.url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Event website ↗";
+      popover.appendChild(a);
+    }
+    host.appendChild(popover);
+    render();
+    positionPopover();
+    close.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && popover) closePopover();
+  });
+  document.addEventListener("click", (e) => {
+    if (popover && !popover.contains(e.target)) closePopover();
+  });
+
   function render() {
     projection.rotate(rotation);
     const sphereD = path({ type: "Sphere" });
@@ -134,8 +231,13 @@ function createGlobe(container) {
       const [x, y] = projection(coords);
       g.setAttribute("transform", `translate(${x.toFixed(1)},${y.toFixed(1)})`);
       g.style.display = visible ? "" : "none";
-      g.classList.toggle("is-selected", loc.id === selectedId);
+      g.classList.toggle("is-selected", loc.id === selectedId || loc === popoverLoc);
     });
+    if (popover) {
+      const visible = geoDistance([popoverLoc.lon, popoverLoc.lat], center) < Math.PI / 2 - 0.05;
+      if (visible) positionPopover();
+      else closePopover();
+    }
   }
 
   // --- Auto rotation -------------------------------------------------------
@@ -293,7 +395,8 @@ function createGlobe(container) {
       const [x, y] = mercator(site.lat, site.lon, v.zoom);
       const m = document.createElement("div");
       m.className = "site-view-marker";
-      if (x - left > W * 0.62) m.classList.add("is-left");
+      if (site.place) m.classList.add(`is-${site.place}`);
+      else if (x - left > W * 0.62) m.classList.add("is-left");
       m.style.left = `${x - left}px`;
       m.style.top = `${y - top}px`;
       m.style.animationDelay = `${0.35 + i * 0.15}s`;

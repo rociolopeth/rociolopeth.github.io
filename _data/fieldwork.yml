@@ -6,7 +6,7 @@
 #     alt: Short description of the photo
 # links: external articles or project pages.
 # view: detailed Sentinel-2 site view shown after zooming in (lat/lon = centre, zoom = web-mercator zoom 0-14).
-# sites: points shown in the site view (name + optional note).
+# sites: points shown in the site view (name + optional note; place: top|bottom|left|right to position the label).
 
 - id: galapagos
   name: Galápagos Islands
@@ -55,8 +55,8 @@
   lon: 25.6
   view: { lat: -17.86, lon: 25.45, zoom: 9 }
   sites:
-    - { name: Mosi-oa-Tunya National Park, note: Main activity · Zambia, lat: -17.9, lon: 25.83 }
-    - { name: Chobe National Park, note: Complementary · Botswana, lat: -17.83, lon: 25.05 }
+    - { name: Mosi-oa-Tunya National Park, note: Main activity · Zambia, lat: -17.9, lon: 25.83, place: bottom }
+    - { name: Chobe National Park, note: Complementary · Botswana, lat: -17.83, lon: 25.05, place: top }
   organisation: NJOVU
   dates: August 2024
   summary: >-

@@ -26,11 +26,13 @@ layout: default
         data-link-base="{{ '/fieldwork/' | relative_url }}"
         data-locations="{{ site.data.fieldwork | jsonify | escape }}"
         data-sites="{{ study_sites | strip | escape }}"
+        data-conferences="{{ site.data.conferences | jsonify | escape }}"
       ></div>
       <figcaption class="hero-globe-caption">
         <span class="globe-legend">
           <span class="globe-legend-item"><span class="globe-legend-dot" aria-hidden="true"></span>Fieldwork</span>
-          <span class="globe-legend-item"><span class="globe-legend-diamond" aria-hidden="true"></span>Study sites</span>
+          <span class="globe-legend-item"><span class="globe-legend-reticle" aria-hidden="true"></span>Study sites</span>
+          <span class="globe-legend-item"><span class="globe-legend-star" aria-hidden="true">✦</span>Conferences</span>
         </span>
         <span>Drag to rotate · select a marker</span>
       </figcaption>
