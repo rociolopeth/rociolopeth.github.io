@@ -53,8 +53,10 @@
   country_label: Countries
   lat: -17.8
   lon: 25.6
-  view: { lat: -17.8, lon: 25.6, zoom: 7 }
-  sites: []
+  view: { lat: -17.86, lon: 25.45, zoom: 9 }
+  sites:
+    - { name: Mosi-oa-Tunya National Park, note: Main activity · Zambia, lat: -17.9, lon: 25.83 }
+    - { name: Chobe National Park, note: Complementary · Botswana, lat: -17.83, lon: 25.05 }
   organisation: NJOVU
   dates: August 2024
   summary: >-
