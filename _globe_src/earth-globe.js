@@ -190,11 +190,12 @@ function createGlobe(container) {
   svg.addEventListener("pointercancel", endDrag);
 
   // --- Fly to a location ---------------------------------------------------
-  function flyTo(loc, instant) {
+  function flyTo(loc, instant, done) {
     const target = [-loc.lon, -loc.lat * 0.6, 0];
     if (instant || reduceMotion) {
       rotation = target;
       render();
+      if (done) done();
       return;
     }
     const from = [-rotation[0], -rotation[1]];
@@ -212,9 +213,183 @@ function createGlobe(container) {
       rotation = [-p[0], -p[1], 0];
       render();
       if (t < 1) requestAnimationFrame(step);
-      else animating = null;
+      else {
+        animating = null;
+        if (done) done();
+      }
     };
     requestAnimationFrame(step);
+  }
+
+  // --- Site view: zoom from the globe into a Sentinel-2 view of the place ----
+  const tileUrl =
+    container.dataset.tileUrl || "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg";
+  let siteView = null;
+  let siteLoc = null;
+  let siteToken = null;
+
+  function mercator(lat, lon, z) {
+    const n = 256 * Math.pow(2, z);
+    const sin = Math.sin((lat * Math.PI) / 180);
+    return [((lon + 180) / 360) * n, (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * n];
+  }
+
+  function niceScale(lat, z, maxPx) {
+    const mpp = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / Math.pow(2, z);
+    const maxM = mpp * maxPx;
+    const pow = Math.pow(10, Math.floor(Math.log10(maxM)));
+    const m = [5, 2, 1].map((f) => f * pow).find((v) => v <= maxM) || pow;
+    return { px: m / mpp, label: m >= 1000 ? `${m / 1000} km` : `${m} m` };
+  }
+
+  function buildSiteView(loc) {
+    const v = loc.view;
+    const W = container.clientWidth;
+    const H = container.clientHeight;
+    const wrap = document.createElement("div");
+    wrap.className = "site-view";
+    const layer = document.createElement("div");
+    layer.className = "site-view-layer";
+    wrap.appendChild(layer);
+
+    const [cx, cy] = mercator(v.lat, v.lon, v.zoom);
+    const left = cx - W / 2;
+    const top = cy - H / 2;
+    const n = Math.pow(2, v.zoom);
+    for (let ty = Math.max(0, Math.floor(top / 256)); ty <= Math.min(n - 1, Math.floor((top + H) / 256)); ty++) {
+      for (let tx = Math.floor(left / 256); tx <= Math.floor((left + W) / 256); tx++) {
+        const img = document.createElement("img");
+        img.className = "site-view-tile";
+        img.alt = "";
+        img.decoding = "async";
+        img.src = tileUrl
+          .replace("{z}", v.zoom)
+          .replace("{y}", ty)
+          .replace("{x}", ((tx % n) + n) % n);
+        img.style.left = `${tx * 256 - left}px`;
+        img.style.top = `${ty * 256 - top}px`;
+        layer.appendChild(img);
+      }
+    }
+
+    (loc.sites || []).forEach((site, i) => {
+      const [x, y] = mercator(site.lat, site.lon, v.zoom);
+      const m = document.createElement("div");
+      m.className = "site-view-marker";
+      if (x - left > W * 0.62) m.classList.add("is-left");
+      m.style.left = `${x - left}px`;
+      m.style.top = `${y - top}px`;
+      m.style.animationDelay = `${0.35 + i * 0.15}s`;
+      const dot = document.createElement("span");
+      dot.className = "site-view-dot";
+      const label = document.createElement("span");
+      label.className = "site-view-label";
+      const name = document.createElement("strong");
+      name.textContent = site.name;
+      label.appendChild(name);
+      if (site.note) {
+        const note = document.createElement("span");
+        note.textContent = site.note;
+        label.appendChild(note);
+      }
+      m.appendChild(dot);
+      m.appendChild(label);
+      layer.appendChild(m);
+    });
+
+    const head = document.createElement("div");
+    head.className = "site-view-head";
+    const back = document.createElement("button");
+    back.type = "button";
+    back.className = "site-view-back";
+    back.textContent = "← Globe";
+    back.addEventListener("click", () => exitSite(true));
+    const title = document.createElement("span");
+    title.className = "site-view-title";
+    title.textContent = loc.short || loc.name;
+    head.appendChild(back);
+    head.appendChild(title);
+    wrap.appendChild(head);
+
+    const scale = niceScale(v.lat, v.zoom, W * 0.22);
+    const bar = document.createElement("div");
+    bar.className = "site-view-scale";
+    bar.innerHTML = `<span style="width:${scale.px.toFixed(0)}px"></span>${scale.label}`;
+    wrap.appendChild(bar);
+
+    const attr = document.createElement("div");
+    attr.className = "site-view-attribution";
+    attr.innerHTML =
+      '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> by ' +
+      '<a href="https://eox.at" target="_blank" rel="noopener">EOX IT Services GmbH</a> ' +
+      "(Contains modified Copernicus Sentinel data 2024)";
+    wrap.appendChild(attr);
+    return wrap;
+  }
+
+  function exitSite(userAction) {
+    siteToken = null;
+    if (siteView) {
+      const old = siteView;
+      old.classList.remove("is-visible");
+      setTimeout(() => old.remove(), userAction ? 450 : 0);
+    }
+    siteView = null;
+    siteLoc = null;
+    container.classList.remove("is-site");
+    projection.scale(radius);
+    render();
+  }
+
+  function enterSite(loc) {
+    if (!loc.view) return;
+    const token = {};
+    siteToken = token;
+    siteView = buildSiteView(loc);
+    siteLoc = loc;
+    container.appendChild(siteView);
+    const reveal = () => {
+      if (siteToken !== token) return;
+      siteView.classList.add("is-visible");
+      container.classList.add("is-site");
+    };
+    if (reduceMotion) {
+      reveal();
+      return;
+    }
+    const duration = 1000;
+    const start = performance.now();
+    let revealed = false;
+    const step = (now) => {
+      if (siteToken !== token) return;
+      const t = Math.min(1, (now - start) / duration);
+      const e = t * t * t;
+      projection.scale(radius * (1 + e * 7));
+      render();
+      if (!revealed && t > 0.55) {
+        revealed = true;
+        reveal();
+      }
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  if (mode !== "hero") {
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (siteLoc) {
+          const loc = siteLoc;
+          if (siteView) siteView.remove();
+          siteView = buildSiteView(loc);
+          siteLoc = loc;
+          container.appendChild(siteView);
+          siteView.classList.add("is-visible");
+        }
+      }, 200);
+    });
   }
 
   // --- Fieldwork page: details panel + location tabs -------------------------
@@ -224,7 +399,13 @@ function createGlobe(container) {
     if (!loc) return;
     selectedId = id;
     autoRotate = false;
-    flyTo(loc, !userAction);
+    if (siteView) exitSite(false);
+    flyTo(loc, !userAction, () => {
+      if (selectedId !== id) return;
+      setTimeout(() => {
+        if (selectedId === id && !siteView) enterSite(loc);
+      }, userAction ? 150 : 900);
+    });
     if (root) {
       root.querySelectorAll("[data-location-tab]").forEach((tab) => {
         const on = tab.dataset.locationTab === id;
