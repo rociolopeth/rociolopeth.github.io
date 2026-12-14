@@ -1,11 +1,10 @@
 # Fieldwork locations shown on the interactive globe (home hero + /fieldwork/).
+# short: label used on the globe and in the tabs (place, region or ecosystem — whatever is most meaningful).
 # lat/lon are approximate and only used to place the marker on the globe.
 # photos: add files under assets/img/fieldwork/ and list them as
 #   - src: assets/img/fieldwork/galapagos-1.jpg
 #     alt: Short description of the photo
-# links: external articles or project pages, e.g.
-#   - label: News article about my visit to Española
-#     url: https://...
+# links: external articles or project pages.
 
 - id: galapagos
   name: Galápagos Islands
@@ -24,21 +23,26 @@
       satellite imagery, Google Earth Engine and QGIS, NDVI and NDMI vegetation indices, land-cover analysis
       and Random Forest classification.
     - >-
-      I also took part in field activities, including work related to the island of Española.
+      In June 2026 I joined the field expedition to Punta Manzanillo, on the island of Española, to follow up
+      the reintroduction of the endemic plant Lecocarpus lecocarpoides. The team found seedlings growing
+      naturally in the restoration area — a story told by the Charles Darwin Foundation with my photographs.
   tags: [PlanetScope, Google Earth Engine, QGIS, NDVI / NDMI, Random Forest]
   photos: []
-  links: []
+  links:
+    - label: "“The Unexpected Return of Lecocarpus lecocarpoides in Galápagos” — Charles Darwin Foundation (photos: Rocío López)"
+      url: https://www.darwinfoundation.org/en/news/all-news-stories/the-unexpected-return/
 
-- id: zambia
-  name: Zambia
-  short: Zambia
-  country: Zambia
-  lat: -13.5
-  lon: 27.8
+- id: zambezi
+  name: Zambezi River region
+  short: Zambezi River
+  country: Zambia · Zimbabwe · Botswana
+  country_label: Countries
+  lat: -17.8
+  lon: 25.6
   organisation: NJOVU
-  dates: 2024
+  dates: August 2024
   summary: >-
-    Volunteering experience with NJOVU in Zambia.
+    Volunteering experience with NJOVU, mainly in Zambia, with time also spent in Zimbabwe and Botswana.
   description:
     - >-
       Part of my hands-on experience with conservation and environmental projects in the field.
@@ -46,14 +50,14 @@
   photos: []
   links: []
 
-- id: tapajos
-  name: Tapajós, Brazilian Amazon
-  short: Tapajós
+- id: amazon
+  name: Amazon Rainforest — Tapajós region
+  short: Amazon Rainforest
   country: Brazil
   lat: -2.6
   lon: -55.0
   organisation: IPBio
-  dates: 2025
+  dates: August – September 2025
   summary: >-
     Volunteering experience with IPBio in the Tapajós region of the Brazilian Amazon.
   description:

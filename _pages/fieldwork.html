@@ -70,7 +70,7 @@ description: Fieldwork and conservation experiences in the Galápagos Islands, Z
               <dd>{{ loc.dates }}</dd>
             </div>
             <div>
-              <dt>Country</dt>
+              <dt>{{ loc.country_label | default: "Country" }}</dt>
               <dd>{{ loc.country }}</dd>
             </div>
           </dl>
