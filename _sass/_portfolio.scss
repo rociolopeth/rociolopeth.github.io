@@ -1666,3 +1666,13 @@ footer.fixed-bottom {
     grid-template-columns: 1fr;
   }
 }
+
+.pf-figure-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 575.98px) {
+  .pf-figure-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

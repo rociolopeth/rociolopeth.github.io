@@ -41,7 +41,7 @@ I was part of the **optical Earth Observation team**, where I developed two anal
   </li>
 </ul>
 
-<div class="pf-figure-grid">
+<div class="pf-figure-grid pf-figure-grid-3">
   <figure class="pf-figure pf-figure-dark">
     <img src="{{ '/assets/img/projects/hebron/crops-2020.jpg' | relative_url }}" alt="Olive groves and vineyards mapped in 2020" loading="lazy">
     <figcaption>Olive groves and vineyards, 2020.</figcaption>
@@ -50,9 +50,8 @@ I was part of the **optical Earth Observation team**, where I developed two anal
     <img src="{{ '/assets/img/projects/hebron/crops-2026.jpg' | relative_url }}" alt="Olive groves and vineyards mapped in 2026" loading="lazy">
     <figcaption>Olive groves and vineyards, 2026.</figcaption>
   </figure>
+  <figure class="pf-figure pf-figure-dark">
+    <img src="{{ '/assets/img/projects/hebron/crops-change.jpg' | relative_url }}" alt="Mapped change in olive groves and vineyards between 2020 and 2026" loading="lazy">
+    <figcaption>Mapped change, 2020–2026.</figcaption>
+  </figure>
 </div>
-
-<figure class="pf-figure pf-figure-dark pf-figure-wide">
-  <img src="{{ '/assets/img/projects/hebron/crops-change.jpg' | relative_url }}" alt="Mapped change in olive groves and vineyards between 2020 and 2026" loading="lazy">
-  <figcaption>Mapped change in olive groves and vineyards, 2020–2026.</figcaption>
-</figure>
