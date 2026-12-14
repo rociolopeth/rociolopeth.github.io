@@ -1080,14 +1080,6 @@ footer.fixed-bottom {
     grid-template-columns: 1fr;
   }
 
-  .hero-globe-caption {
-    justify-content: center;
-  }
-
-  .hero-globe-caption span:first-child {
-    display: none;
-  }
-
   .globe-marker-label {
     font-size: 24px;
   }
@@ -1103,5 +1095,106 @@ footer.fixed-bottom {
   *::after {
     transition-duration: 0.01ms !important;
     animation: none !important;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Study-site markers, legend and project figures
+// ---------------------------------------------------------------------------
+
+.globe-marker-site .globe-marker-dot {
+  fill: #071426;
+  stroke: #78dce4;
+  stroke-width: 3;
+}
+
+.globe-marker-site .globe-marker-pulse {
+  fill: rgba(120, 220, 228, 0.18);
+  stroke: rgba(233, 240, 244, 0.6);
+}
+
+.globe-marker-site:hover .globe-marker-dot,
+.globe-marker-site:focus-visible .globe-marker-dot {
+  fill: #78dce4;
+  stroke: #e9f0f4;
+}
+
+.globe-legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.globe-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.globe-legend-dot,
+.globe-legend-diamond {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+}
+
+.globe-legend-dot {
+  border: 2px solid #20b8c5;
+  border-radius: 50%;
+  background: #e9f0f4;
+}
+
+.globe-legend-diamond {
+  border: 2px solid #78dce4;
+  background: #071426;
+  transform: rotate(45deg) scale(0.9);
+}
+
+.pf-figure {
+  margin: 0;
+}
+
+.pf-figure img {
+  width: 100%;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.pf-figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--global-text-color-light);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.pf-figure-wide {
+  margin-block: 2rem;
+}
+
+.pf-figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.pf-project-content code {
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.25rem;
+  background: var(--global-code-bg-color);
+  color: var(--global-hover-color);
+  font-size: 0.85em;
+}
+
+@media (max-width: 575.98px) {
+  .pf-figure-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-globe-caption {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
   }
 }

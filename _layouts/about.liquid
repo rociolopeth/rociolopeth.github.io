@@ -16,6 +16,7 @@ layout: default
       </div>
     </div>
 
+    {% capture study_sites %}[{% assign first_site = true %}{% for p in site.projects %}{% if p.lat %}{% unless first_site %},{% endunless %}{"id":{{ p.slug | jsonify }},"name":{{ p.title | jsonify }},"short":{{ p.short | default: p.location | jsonify }},"country":{{ p.location | jsonify }},"lat":{{ p.lat }},"lon":{{ p.lon }},"url":{{ p.url | relative_url | jsonify }}}{% assign first_site = false %}{% endif %}{% endfor %}]{% endcapture %}
     <figure class="hero-globe">
       <div
         class="earth-globe"
@@ -24,8 +25,15 @@ layout: default
         data-land-url="{{ '/assets/json/land-110m.json' | relative_url }}"
         data-link-base="{{ '/fieldwork/' | relative_url }}"
         data-locations="{{ site.data.fieldwork | jsonify | escape }}"
+        data-sites="{{ study_sites | strip | escape }}"
       ></div>
-      <figcaption class="hero-globe-caption"><span>Fieldwork locations</span><span>Drag to rotate · select a marker</span></figcaption>
+      <figcaption class="hero-globe-caption">
+        <span class="globe-legend">
+          <span class="globe-legend-item"><span class="globe-legend-dot" aria-hidden="true"></span>Fieldwork</span>
+          <span class="globe-legend-item"><span class="globe-legend-diamond" aria-hidden="true"></span>Study sites</span>
+        </span>
+        <span>Drag to rotate · select a marker</span>
+      </figcaption>
     </figure>
   </section>
 

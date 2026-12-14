@@ -42,6 +42,9 @@ layout: default
       {% else %}
         <span class="pf-pill-muted"><i class="fa-brands fa-github" aria-hidden="true"></i>&nbsp; GitHub repository coming soon</span>
       {% endif %}
+      {% for nb in page.colab %}
+        <a class="hero-button hero-button-secondary" href="{{ nb.url }}" target="_blank" rel="noopener">{{ nb.label }}</a>
+      {% endfor %}
     </div>
   </header>
 

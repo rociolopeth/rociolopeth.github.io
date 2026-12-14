@@ -27,7 +27,8 @@ function loadLand(url) {
 function createGlobe(container) {
   const mode = container.dataset.globeMode || "hero";
   const landUrl = container.dataset.landUrl;
-  const locations = JSON.parse(container.dataset.locations || "[]");
+  const locations = JSON.parse(container.dataset.locations || "[]").map((l) => ({ ...l, kind: "fieldwork" }));
+  const sites = JSON.parse(container.dataset.sites || "[]").map((l) => ({ ...l, kind: "site" }));
   const linkBase = container.dataset.linkBase || "";
   const uid = Math.random().toString(36).slice(2, 8);
 
@@ -40,7 +41,7 @@ function createGlobe(container) {
     .precision(0.3);
   const path = geoPath(projection);
   let rotation = [55, -8, 0];
-  if (mode === "hero") rotation = [70, -5, -12];
+  if (mode === "hero") rotation = [55, -24, -8];
   projection.rotate(rotation);
 
   const svg = el("svg", {
@@ -76,14 +77,32 @@ function createGlobe(container) {
   let landData = null;
   let selectedId = null;
 
-  const markers = locations.map((loc) => {
-    const g = el("g", { class: "globe-marker", tabindex: "0", role: "button", "aria-label": `${loc.name}, ${loc.country}` }, markerLayer);
-    el("circle", { r: 15, class: "globe-marker-pulse" }, g);
-    el("circle", { r: 6.5, class: "globe-marker-dot" }, g);
+  const markers = locations.concat(sites).map((loc) => {
+    const isSite = loc.kind === "site";
+    const g = el(
+      "g",
+      {
+        class: isSite ? "globe-marker globe-marker-site" : "globe-marker",
+        tabindex: "0",
+        role: "link",
+        "aria-label": isSite ? `Study site: ${loc.name}` : `Fieldwork: ${loc.name}, ${loc.country}`,
+      },
+      markerLayer
+    );
+    if (isSite) {
+      const diamond = el("g", { transform: "rotate(45)" }, g);
+      el("rect", { x: -11, y: -11, width: 22, height: 22, class: "globe-marker-pulse" }, diamond);
+      el("rect", { x: -6, y: -6, width: 12, height: 12, class: "globe-marker-dot" }, diamond);
+    } else {
+      el("circle", { r: 15, class: "globe-marker-pulse" }, g);
+      el("circle", { r: 6.5, class: "globe-marker-dot" }, g);
+    }
     const label = el("text", { class: "globe-marker-label", x: 12, y: -10 }, g);
     label.textContent = loc.short || loc.name;
     const activate = () => {
-      if (mode === "hero") {
+      if (isSite) {
+        window.location.href = loc.url;
+      } else if (mode === "hero") {
         window.location.href = `${linkBase}#${loc.id}`;
       } else {
         select(loc.id, true);
