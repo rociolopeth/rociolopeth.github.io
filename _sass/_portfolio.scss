@@ -907,10 +907,11 @@ a:hover {
 }
 
 .pf-photo-grid img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
   border-radius: 0.4rem;
-  object-fit: cover;
+  cursor: zoom-in;
 }
 
 .pf-photo-grid figcaption {
