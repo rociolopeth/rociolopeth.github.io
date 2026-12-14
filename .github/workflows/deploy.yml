@@ -109,6 +109,7 @@ jobs:
             echo "SUCCESS: _site/index.html EXISTS"
           else
             echo "ERROR: _site/index.html IS MISSING"
+            exit 1
           fi
           echo "CHECKING ABOUT PAGE"
           find _site -iname "*about*" -type f
