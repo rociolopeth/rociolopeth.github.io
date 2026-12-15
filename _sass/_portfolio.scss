@@ -1693,25 +1693,22 @@ footer.fixed-bottom {
 }
 
 
-// Home: partner logos and portrait
+// Home: university logos, EU logo and portrait
 // ---------------------------------------------------------------------------
 
-.partner-strip {
+.uni-logos {
   display: flex;
-  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
-  justify-content: center;
-  gap: clamp(1.25rem, 4vw, 3rem);
-  margin-top: 1.5rem;
-  padding: 0.9rem clamp(1rem, 3vw, 2rem);
-  border-radius: 14px;
-  background: #ffffff;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 1.25rem;
 }
 
-.partner-strip img {
+.uni-logos img {
   width: auto;
-  height: clamp(2.4rem, 5vw, 3.4rem);
+  height: clamp(2rem, 4vw, 2.6rem);
   object-fit: contain;
+  opacity: 0.9;
 }
 
 .hero-photo {
@@ -1719,19 +1716,26 @@ footer.fixed-bottom {
   width: clamp(6.5rem, 12vw, 8.5rem);
   height: auto;
   aspect-ratio: 1;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.1rem;
   border: 3px solid var(--global-theme-color);
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 0 0 6px rgba(32, 184, 197, 0.15);
 }
 
+.hero-eu {
+  display: block;
+  width: auto;
+  height: clamp(2rem, 3.5vw, 2.4rem);
+  margin-bottom: 1.4rem;
+}
+
 @media (max-width: 575.98px) {
-  .partner-strip {
-    gap: 1rem;
+  .uni-logos {
+    justify-content: center;
   }
 
-  .partner-strip img {
-    height: 2.1rem;
+  .uni-logos img {
+    height: 1.8rem;
   }
 }
