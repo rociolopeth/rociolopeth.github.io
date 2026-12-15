@@ -4,6 +4,7 @@ title: A changing landscape in Hebron — collaborative story map
 description: A group project that brings together Earth Observation analyses and reference information on land-cover change in the Hebron Governorate (2020–2026), communicated through an interactive story map.
 location: Hebron Governorate, West Bank
 short: Hebron
+globe_label: left
 lat: 31.53
 lon: 35.1
 sensor: Sentinel-2 · Story map

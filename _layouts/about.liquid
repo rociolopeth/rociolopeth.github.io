@@ -16,7 +16,7 @@ layout: default
       </div>
     </div>
 
-    {% capture study_sites %}[{% assign first_site = true %}{% for p in site.projects %}{% if p.lat %}{% unless first_site %},{% endunless %}{"id":{{ p.slug | jsonify }},"name":{{ p.title | jsonify }},"short":{{ p.short | default: p.location | jsonify }},"country":{{ p.location | jsonify }},"lat":{{ p.lat }},"lon":{{ p.lon }},"url":{{ p.url | relative_url | jsonify }}}{% assign first_site = false %}{% endif %}{% endfor %}]{% endcapture %}
+    {% capture study_sites %}[{% assign first_site = true %}{% for p in site.projects %}{% if p.lat %}{% unless first_site %},{% endunless %}{"id":{{ p.slug | jsonify }},"name":{{ p.title | jsonify }},"short":{{ p.short | default: p.location | jsonify }},"country":{{ p.location | jsonify }},"lat":{{ p.lat }},"lon":{{ p.lon }},"label":{{ p.globe_label | default: "" | jsonify }},"url":{{ p.url | relative_url | jsonify }}}{% assign first_site = false %}{% endif %}{% endfor %}]{% endcapture %}
     <figure class="hero-globe">
       <div
         class="earth-globe"

@@ -117,7 +117,9 @@ function createGlobe(container) {
       el("circle", { r: 15, class: "globe-marker-pulse" }, g);
       el("circle", { r: 6.5, class: "globe-marker-dot" }, g);
     }
-    const label = el("text", { class: "globe-marker-label", x: 12, y: -10 }, g);
+    // optional label position per marker ("left" | "below"), to avoid overlaps between nearby sites
+    const lp = { left: { x: -12, y: 5, "text-anchor": "end" }, below: { x: 12, y: 24 } }[loc.label] || { x: 12, y: -10 };
+    const label = el("text", { class: "globe-marker-label", ...lp }, g);
     label.textContent = loc.short || loc.name;
     const activate = () => {
       if (kind === "conference") {
