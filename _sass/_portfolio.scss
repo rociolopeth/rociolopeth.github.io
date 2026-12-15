@@ -1691,3 +1691,47 @@ footer.fixed-bottom {
   height: 0.65rem;
   border-radius: 2px;
 }
+
+
+// Home: partner logos and portrait
+// ---------------------------------------------------------------------------
+
+.partner-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  margin-top: 1.5rem;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.partner-strip img {
+  width: auto;
+  height: clamp(2.4rem, 5vw, 3.4rem);
+  object-fit: contain;
+}
+
+.hero-photo {
+  display: block;
+  width: clamp(6.5rem, 12vw, 8.5rem);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: 1.4rem;
+  border: 3px solid var(--global-theme-color);
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 6px rgba(32, 184, 197, 0.15);
+}
+
+@media (max-width: 575.98px) {
+  .partner-strip {
+    gap: 1rem;
+  }
+
+  .partner-strip img {
+    height: 2.1rem;
+  }
+}
