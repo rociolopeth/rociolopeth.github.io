@@ -1704,11 +1704,18 @@ footer.fixed-bottom {
   margin-top: 1.25rem;
 }
 
-.uni-logos img {
+.uni-logos img,
+.hero-eu {
+  box-sizing: content-box;
   width: auto;
-  height: clamp(2rem, 4vw, 2.6rem);
+  padding: 0.45rem 0.8rem;
+  border-radius: 10px;
+  background: #ffffff;
   object-fit: contain;
-  opacity: 0.9;
+}
+
+.uni-logos img {
+  height: clamp(1.9rem, 3.6vw, 2.4rem);
 }
 
 .hero-photo {
@@ -1725,8 +1732,7 @@ footer.fixed-bottom {
 
 .hero-eu {
   display: block;
-  width: auto;
-  height: clamp(2rem, 3.5vw, 2.4rem);
+  height: clamp(1.9rem, 3.2vw, 2.2rem);
   margin-bottom: 1.4rem;
 }
 
