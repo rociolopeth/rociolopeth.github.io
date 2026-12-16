@@ -24,18 +24,9 @@
   year: 2025
   type: Journal article · first author
   title: Neuronal waveform classification in multielectrode recordings using machine learning techniques and multidimensional analysis
-  authors: López-Peco R, Val-Calvo M, Soto-Sánchez C, Villamarín-Ortiz A, et al.
-  details: International Journal of Neural Systems
-  url:
+  authors: López-Peco R, Val-Calvo M, Soto-Sánchez C, Villamarín-Ortiz A, Ruiz-Boix G, Ferrández-Vicente JM, Fernández E
+  details: International Journal of Neural Systems 35(6), 2550031
+  url: https://doi.org/10.1142/S0129065725500315
   link_label: DOI
-  summary: Machine learning and dimensionality reduction to classify neuronal signals in large multielectrode recordings.
-
-- venue: PMLR · NeuroAI workshop @ AAAI 2026
-  year: 2026
-  type: Workshop paper
-  title: Masked autoencoders learn perception-relevant representations from resting state neural data
-  authors: Kovalev A, Lozano A, Grani F, Soto-Sánchez C, Soo L, López-Peco R, Villamarín-Ortiz A, Morollón Ruiz R, Ayuso Arroyave MM, Rodil A, Fernández E
-  details: Proceedings of Machine Learning Research 308, 93–98
-  url: https://proceedings.mlr.press/v308/kovalev26a.html
-  link_label: PMLR
-  summary: Self-supervised pretraining (masked autoencoders) on hours of unlabelled recordings to improve decoding when labelled data are scarce.
+  code: https://github.com/rociolopeth/AI-SpikeScope
+  summary: An automatic classifier (UMAP, Gaussian mixture models and random forests) that uses the full 48-sample waveform instead of hand-picked features, reaching an F1-score of 0.96 on recordings from the human visual cortex.

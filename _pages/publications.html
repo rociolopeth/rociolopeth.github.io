@@ -35,6 +35,7 @@ scholar_url:
         <p class="pf-pub-details">
           {{ pub.details }}
           {% if pub.url %}· <a href="{{ pub.url }}">{{ pub.link_label }}</a>{% endif %}
+          {% if pub.code %}· <a href="{{ pub.code }}">Code</a>{% endif %}
         </p>
       </li>
     {% endfor %}
