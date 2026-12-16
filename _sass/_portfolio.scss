@@ -1705,7 +1705,7 @@ footer.fixed-bottom {
 }
 
 .uni-logos img,
-.hero-eu {
+.hero-programme img {
   box-sizing: content-box;
   width: auto;
   padding: 0.45rem 0.8rem;
@@ -1730,10 +1730,16 @@ footer.fixed-bottom {
   box-shadow: 0 0 0 6px rgba(32, 184, 197, 0.15);
 }
 
-.hero-eu {
-  display: block;
-  height: clamp(1.9rem, 3.2vw, 2.2rem);
+.hero-programme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
   margin-top: 1.1rem;
+}
+
+.hero-programme img {
+  height: clamp(1.9rem, 3.2vw, 2.2rem);
 }
 
 @media (max-width: 575.98px) {
