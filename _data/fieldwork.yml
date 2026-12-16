@@ -100,7 +100,15 @@
       Voices of Baixo Tapajós, which portrays children from local schools leading street demonstrations for
       health, education and a future for their communities.
   tags: [Wildlife inventory, Reforestation, Biodiversity, Photography]
-  photos: []
+  photos:
+    - src: assets/img/fieldwork/amazon-field-team.jpg
+      alt: With the IPBio reforestation team on the Tapajós River, Alter do Chão
+    - src: assets/img/fieldwork/amazon-photographing.jpg
+      alt: Photographing in the field
+    - src: assets/img/fieldwork/amazon-jacamar.jpg
+      alt: A jacamar with its prey in the forest
+    - src: assets/img/fieldwork/amazon-squirrel-monkey.jpg
+      alt: Squirrel monkey
   links:
     - label: Reforestation in Amazon — photography project
       url: https://yrociro.wixsite.com/frontierslenscapture/single-project-3
