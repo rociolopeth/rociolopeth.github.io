@@ -65,7 +65,15 @@
     - >-
       Part of my hands-on experience with conservation and environmental projects in the field.
   tags: [Fieldwork, Conservation]
-  photos: []
+  photos:
+    - src: assets/img/fieldwork/zambezi-field-team.jpg
+      alt: With the field team and a wildlife ranger, August 2024
+    - src: assets/img/fieldwork/zambezi-elephants-crossing.jpg
+      alt: Elephants crossing the Chobe River
+    - src: assets/img/fieldwork/zambezi-elephants-riverbank.jpg
+      alt: Elephants on the riverbank at sunset
+    - src: assets/img/fieldwork/zambezi-portrait.jpg
+      alt: At sunset on a game drive
   links: []
 
 - id: amazon
