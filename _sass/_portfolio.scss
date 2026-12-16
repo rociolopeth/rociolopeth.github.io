@@ -1751,3 +1751,74 @@ footer.fixed-bottom {
     height: 1.8rem;
   }
 }
+
+
+// Publications
+// ---------------------------------------------------------------------------
+
+.pf-pub-list {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pf-pub {
+  padding: 1.5rem 1.75rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.6rem;
+  background: linear-gradient(160deg, rgba(16, 44, 70, 0.75), rgba(7, 20, 38, 0.6));
+}
+
+.pf-pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.6rem;
+  color: var(--global-text-color-light);
+  font-family: $pf-mono;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pf-pub-venue {
+  color: var(--global-theme-color);
+}
+
+.pf-pub-title {
+  margin-bottom: 0.5rem;
+  font-family: $pf-display;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pf-pub-title a {
+  color: var(--global-text-color);
+}
+
+.pf-pub-title a:hover {
+  color: var(--global-hover-color);
+}
+
+.pf-pub-authors,
+.pf-pub-details {
+  margin-bottom: 0.5rem;
+  color: var(--global-text-color-light);
+  font-size: 0.92rem;
+}
+
+.pf-pub-authors strong {
+  color: var(--global-text-color);
+}
+
+.pf-pub-summary {
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
+}
+
+.pf-pub-details {
+  margin-bottom: 0;
+}

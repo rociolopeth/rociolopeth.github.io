@@ -1,0 +1,41 @@
+# Selected publications shown on /publications/ (most relevant first).
+# "me" marks the author string to highlight.
+- venue: Neuron
+  year: 2026
+  type: Journal article
+  title: Deep learning-based control of electrically evoked activity in human visual cortex
+  authors: Moure P, Granley J, Grani F, Soo L, Lozano A, López-Peco R, Villamarín-Ortiz A, Soto-Sánchez C, Liu S-C, Beyeler M, Fernández E
+  details: Neuron 114, 1–15
+  url: https://doi.org/10.1016/j.neuron.2026.07.006
+  link_label: DOI
+  summary: A deep learning framework that predicts and shapes neural population activity recorded with a 96-channel implant, using a learned inverse network and gradient-based optimisation.
+
+- venue: Science Advances
+  year: 2025
+  type: Journal article
+  title: "Neural correlates of phosphene perception in blind individuals: A step toward a bidirectional cortical visual prosthesis"
+  authors: Grani F, Soto-Sánchez C, Rodil Doblado A, López-Peco R, González-López P, Fernández E
+  details: Science Advances 11(45), eadv8846
+  url: https://doi.org/10.1126/sciadv.adv8846
+  link_label: DOI
+  summary: Neural activity recorded from a 100-electrode array is used to infer and predict the visual perceptions evoked by electrical stimulation.
+
+- venue: International Journal of Neural Systems
+  year: 2025
+  type: Journal article · first author
+  title: Neuronal waveform classification in multielectrode recordings using machine learning techniques and multidimensional analysis
+  authors: López-Peco R, Val-Calvo M, Soto-Sánchez C, Villamarín-Ortiz A, et al.
+  details: International Journal of Neural Systems
+  url:
+  link_label: DOI
+  summary: Machine learning and dimensionality reduction to classify neuronal signals in large multielectrode recordings.
+
+- venue: PMLR · NeuroAI workshop @ AAAI 2026
+  year: 2026
+  type: Workshop paper
+  title: Masked autoencoders learn perception-relevant representations from resting state neural data
+  authors: Kovalev A, Lozano A, Grani F, Soto-Sánchez C, Soo L, López-Peco R, Villamarín-Ortiz A, Morollón Ruiz R, Ayuso Arroyave MM, Rodil A, Fernández E
+  details: Proceedings of Machine Learning Research 308, 93–98
+  url: https://proceedings.mlr.press/v308/kovalev26a.html
+  link_label: PMLR
+  summary: Self-supervised pretraining (masked autoencoders) on hours of unlabelled recordings to improve decoding when labelled data are scarce.

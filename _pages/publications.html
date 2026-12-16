@@ -1,0 +1,42 @@
+---
+layout: default
+title: Publications
+permalink: /publications/
+description: Selected peer-reviewed publications from my doctoral research.
+scholar_url: 
+---
+
+<div class="pf-page pf-publications">
+  <header class="pf-page-header">
+    <p class="pf-label">Publications</p>
+    <h1 class="pf-page-title">Selected publications</h1>
+    <p class="pf-page-intro">
+      The most relevant peer-reviewed work from my doctoral research in neuroengineering, applying machine learning and signal processing
+      to large spatiotemporal datasets.
+      {% if page.scholar_url != blank %}
+        All publications and conference contributions are listed on <a href="{{ page.scholar_url }}">Google Scholar</a>.
+      {% endif %}
+    </p>
+  </header>
+
+  <ol class="pf-pub-list">
+    {% for pub in site.data.publications %}
+      <li class="pf-pub">
+        <p class="pf-pub-meta">
+          <span class="pf-pub-venue">{{ pub.venue }}</span>
+          <span>{{ pub.year }}</span>
+          <span>{{ pub.type }}</span>
+        </p>
+        <h2 class="pf-pub-title">
+          {% if pub.url %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
+        </h2>
+        <p class="pf-pub-authors">{{ pub.authors | replace: 'López-Peco R', '<strong>López-Peco R</strong>' }}</p>
+        <p class="pf-pub-summary">{{ pub.summary }}</p>
+        <p class="pf-pub-details">
+          {{ pub.details }}
+          {% if pub.url %}· <a href="{{ pub.url }}">{{ pub.link_label }}</a>{% endif %}
+        </p>
+      </li>
+    {% endfor %}
+  </ol>
+</div>

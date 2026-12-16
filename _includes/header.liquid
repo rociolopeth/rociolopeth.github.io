@@ -19,7 +19,7 @@
 
       <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav">
         <ul class="navbar-nav navbar-menu-list">
-          {% assign nav_items = "About|/,Projects|/projects/,Fieldwork|/fieldwork/,Contact|/contact/" | split: "," %}
+          {% assign nav_items = "About|/,Projects|/projects/,Fieldwork|/fieldwork/,Publications|/publications/,Contact|/contact/" | split: "," %}
           {% for item in nav_items %}
             {% assign parts = item | split: "|" %}
             {% assign label = parts[0] %}
