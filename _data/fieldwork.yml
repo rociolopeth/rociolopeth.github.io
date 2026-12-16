@@ -67,13 +67,13 @@
   tags: [Fieldwork, Conservation]
   photos:
     - src: assets/img/fieldwork/zambezi-field-team.jpg
-      alt: With the field team and a wildlife ranger, August 2024
+      alt: With the field team and a wildlife ranger in Mosi-oa-Tunya National Park, Zambia
     - src: assets/img/fieldwork/zambezi-elephants-crossing.jpg
-      alt: Elephants crossing the Chobe River
+      alt: Elephants crossing the Chobe River, Botswana
     - src: assets/img/fieldwork/zambezi-elephants-riverbank.jpg
-      alt: Elephants on the riverbank at sunset
+      alt: Elephants on the riverbank at sunset, Chobe, Botswana
     - src: assets/img/fieldwork/zambezi-portrait.jpg
-      alt: At sunset on a game drive
+      alt: At sunset on a game drive in Zambia
   links: []
 
 - id: amazon
