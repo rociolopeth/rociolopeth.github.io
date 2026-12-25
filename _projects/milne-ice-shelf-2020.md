@@ -4,6 +4,7 @@ title: "Milne Ice Shelf 2020: timeline of a collapse"
 description: An interactive Earth Engine story map that follows the July 2020 break-up of the Milne Ice Shelf, in the Canadian High Arctic, with Sentinel-2 optical images, Sentinel-1 radar change composites and a MODIS regional overview.
 location: Milne Fiord, Ellesmere Island, Nunavut
 short: Milne
+img: assets/img/projects/milne/card.jpg
 lat: 82.65
 lon: -80.7
 sensor: Sentinel-1 SAR · Sentinel-2 · MODIS
@@ -37,6 +38,35 @@ The app follows the event in 10 steps, from a regional overview to the fjord. It
 - Clipped all optical images to the area they share, so that every step shows exactly the same view.
 - Built Sentinel-1 radar change composites (before in red, after in green and blue), choosing for each date the closest pass that covers the area and reporting which passes were used.
 - Designed the story map navigation (slider, buttons, timeline) and the zoom from the regional overview to the fjord.
+
+## Key images
+
+<figure class="pf-figure pf-figure-wide">
+  <img src="{{ '/assets/img/projects/milne/overview.jpg' | relative_url }}" alt="MODIS summer 2019 composite of northern Ellesmere Island with the ice shelf and the epishelf lake marked" loading="lazy">
+  <figcaption>Step 1: MODIS (NASA) natural-colour composite of summer 2019. The red point marks the ice shelf and the yellow point the epishelf lake site in Milne Fiord.</figcaption>
+</figure>
+
+<div class="pf-figure-grid">
+  <figure class="pf-figure">
+    <img src="{{ '/assets/img/projects/milne/fjord-2020-06-29.jpg' | relative_url }}" alt="Sentinel-2 SWIR false colour image of Milne Fiord on 29 June 2020" loading="lazy">
+    <figcaption>29 June 2020, before the break-up (Sentinel-2, SWIR false colour: cyan = ice and snow, black = open water, brown = rock).</figcaption>
+  </figure>
+  <figure class="pf-figure">
+    <img src="{{ '/assets/img/projects/milne/fjord-2020-08-18.jpg' | relative_url }}" alt="Sentinel-2 SWIR false colour image of Milne Fiord on 18 August 2020" loading="lazy">
+    <figcaption>18 August 2020, after the break-up, with open water and ice fragments in front of the remaining ice.</figcaption>
+  </figure>
+</div>
+
+<div class="pf-figure-grid">
+  <figure class="pf-figure">
+    <img src="{{ '/assets/img/projects/milne/radar-2020-breakup.jpg' | relative_url }}" alt="Sentinel-1 radar change composite for 28 July to 4 August 2020" loading="lazy">
+    <figcaption>Sentinel-1 change composite, 28 July → 4 August 2020: red = decrease (ice to open water), cyan = increase (drifting or rough ice), grey = no change.</figcaption>
+  </figure>
+  <figure class="pf-figure">
+    <img src="{{ '/assets/img/projects/milne/radar-2020-2024.jpg' | relative_url }}" alt="Sentinel-1 radar change composite for July 2020 to July 2024" loading="lazy">
+    <figcaption>Sentinel-1 change composite, 18 July 2020 → 23 July 2024, same colour scale.</figcaption>
+  </figure>
+</div>
 
 ## Data
 
