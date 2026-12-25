@@ -12,7 +12,7 @@ img: assets/img/projects/hebron/card.jpg
 data_sources: Sentinel-2 · ESA WorldCover · reference data compiled by the group
 context: GeoHumanitarian Action · University of Salzburg
 status: Collaborative project
-importance: 3
+importance: 4
 storymap: https://tommihab.github.io/Hebron-StoryMap/
 github: https://github.com/tommihab/Hebron-Analysis-Earth-Observation
 github_label: Group repository

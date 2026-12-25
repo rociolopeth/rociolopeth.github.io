@@ -10,7 +10,7 @@ sensor: Sentinel-1 SAR · Sentinel-2 · MODIS
 data_sources: Sentinel-2 (SWIR false colour) · Sentinel-1 GRD HH · MODIS MOD09GA · 2019–2024
 context: Big Earth Data · Copernicus Master in Digital Earth
 status: Academic project
-importance: 4
+importance: 3
 storymap: https://rociolopeth.users.earthengine.app/view/milne-ice-shelf-2020
 github: https://github.com/rociolopeth/milne-ice-shelf-gee
 github_label: Code on GitHub
