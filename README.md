@@ -1,6 +1,6 @@
 # Rocío López Peco: ePortfolio
 
-Personal portfolio of Rocío López Peco, bioengineer and Earth Observation scientist, built for the *Big Earth Data* course of the
+Personal portfolio of Rocío López Peco, bioengineer and Earth Observation scientist, built for the _Big Earth Data_ course of the
 [Copernicus Master in Digital Earth](https://www.master-cde.eu/) (University of Salzburg).
 
 **Live site:** <https://rociolopeth.github.io/>
